@@ -1,3 +1,10 @@
+:root {
+  --black: #111111;
+  --beige: #f5efe6;
+  --gold: #c9a227;
+  --white: #ffffff;
+  --font: Arial, sans-serif;
+}
 * {
   margin: 0;
   padding: 0;

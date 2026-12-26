@@ -1,57 +1,35 @@
-console.log("script.js is running");
-
-const menuBtn = document.querySelector("#menuBtn");
-const navLinks = document.querySelector("#navLinks");
-
-menuBtn.addEventListener("click", function() {
-  navLinks.classList.toggle("open");
-});
-
-document.querySelectorAll("#navLinks a").forEach(function(link) {
-  link.addEventListener("click", function() {
-    navLinks.classList.remove("open");
-  });
-});
-
 const projects = [
-  { title: "Ayna Zayna", description: "My 3-month course project. A beautiful website made with HTML and CSS.", tags: "HTML/CSS", link: "#" },
-  { title: "My Portfolio", description: "My personal portfolio website to show my skills and work.", tags: "HTML/CSS", link: "#" },
-  { title: "Coming Soon", description: "My next project will come here soon.", tags: "JavaScript", link: "#" }
+  { title: "Ayna Zayna", desc: "My first beautiful website made with HTML and CSS.", category: "HTML/CSS", link: "#" },
+  { title: "My Portfolio", desc: "My personal portfolio website.", category: "HTML/CSS", link: "#" },
+  { title: "Coming Soon", desc: "New JavaScript project coming soon.", category: "JavaScript", link: "#" }
 ];
 
-const projectsBox = document.querySelector("#projectsBox");
+const projectsBox = document.getElementById("projectsBox");
+const filterBtns = document.querySelectorAll(".filter-btn");
 
-function renderProjects(list) {
+function showProjects(filter) {
   projectsBox.innerHTML = "";
-  list.forEach(function(p) {
-    projectsBox.innerHTML += `
-      <div class="project-card">
-        <h3>${p.title}</h3>
-        <p>${p.description}</p>
-        <p><b>Tag:</b> ${p.tags}</p>
-        <a href="${p.link}">View Project</a>
-      </div>
-    `;
+  const filtered = filter === "All" ? projects : projects.filter(p => p.category === filter);
+  filtered.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "project-card";
+    card.innerHTML = `<h3>${p.title}</h3><p>${p.desc}</p><a href="${p.link}">View Project →</a>`;
+    projectsBox.appendChild(card);
   });
 }
 
-renderProjects(projects);
-
-const filterBtns = document.querySelectorAll(".filter-btn");
-
-filterBtns.forEach(function(btn) {
-  btn.addEventListener("click", function() {
-    filterBtns.forEach(function(b) { b.classList.remove("active"); });
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-
-    const filter = btn.getAttribute("data-filter");
-    if (filter === "All") {
-      renderProjects(projects);
-    } else {
-      const filtered = projects.filter(function(p) {
-        return p.tags === filter;
-      });
-      renderProjects(filtered);
-    }
+    showProjects(btn.dataset.filter);
   });
+});
+
+showProjects("All");
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
 });

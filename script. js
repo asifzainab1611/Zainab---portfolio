@@ -1,35 +1,23 @@
-const projects = [
-  { title: "Ayna Zayna", desc: "My first beautiful website made with HTML and CSS.", category: "HTML/CSS", link: "#" },
-  { title: "My Portfolio", desc: "My personal portfolio website.", category: "HTML/CSS", link: "#" },
-  { title: "Coming Soon", desc: "New JavaScript project coming soon.", category: "JavaScript", link: "#" }
-];
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
 
-const projectsBox = document.getElementById("projectsBox");
 const filterBtns = document.querySelectorAll(".filter-btn");
-
-function showProjects(filter) {
-  projectsBox.innerHTML = "";
-  const filtered = filter === "All" ? projects : projects.filter(p => p.category === filter);
-  filtered.forEach(p => {
-    const card = document.createElement("div");
-    card.className = "project-card";
-    card.innerHTML = `<h3>${p.title}</h3><p>${p.desc}</p><a href="${p.link}">View Project →</a>`;
-    projectsBox.appendChild(card);
-  });
-}
+const cards = document.querySelectorAll(".project-card");
 
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     filterBtns.forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    showProjects(btn.dataset.filter);
+    const filter = btn.dataset.filter;
+    cards.forEach(card => {
+      if (filter === "All" || card.dataset.category === filter) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
   });
-});
-
-showProjects("All");
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
 });

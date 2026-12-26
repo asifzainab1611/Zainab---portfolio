@@ -1,236 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zainab Asif - Portfolio</title>
-<link rel="stylesheet" href="style.css">
 <style>
-:root {
-    --main-color: #B08D57;
-    --light-color: #F5F0E8;
-    --dark-color: #222222;
-    --white: #FFFFFF;
-}
-
+:root { --main-color: #B08D57; --light-color: #F5F0E8; --dark-color: #222222; --white: #FFFFFF; }
 html { scroll-behavior: smooth; }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--light-color);
-    color: var(--dark-color);
-}
-
-header {
-    background: var(--dark-color);
-    padding: 15px 30px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    background: var(--main-color);
-    color: var(--dark-color);
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-}
-
-nav ul {
-    display: flex;
-    gap: 20px;
-    list-style: none;
-}
-
-nav a {
-    text-decoration: none;
-    color: var(--dark-color);
-    font-weight: bold;
-}
-
-.hero {
-    text-align: center;
-    padding: 50px 20px;
-    background: var(--light-color);
-}
-
-.hero img {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    border: 4px solid var(--main-color);
-    object-fit: cover;
-}
-
-.hero h1 {
-    margin: 15px 0 5px;
-}
-
-.btn {
-    display: inline-block;
-    background: var(--main-color);
-    color: var(--dark-color);
-    padding: 10px 20px;
-    border-radius: 20px;
-    text-decoration: none;
-    margin: 10px 5px;
-}
-
-.btn2 {
-    background: var(--dark-color);
-    color: var(--light-color);
-}
-
-section {
-    padding: 40px 20px;
-    text-align: center;
-}
-
-section h2 {
-    margin-bottom: 20px;
-    color: var(--main-color);
-}
-
-.skills-box {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-}
-
-.skills-box span {
-    background: var(--dark-color);
-    color: var(--main-color);
-    padding: 10px 25px;
-    border: 1px solid var(--main-color);
-    border-radius: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    font-weight: bold;
-}
-
-.projects-box {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.project-card {
-    background: var(--white);
-    padding: 20px;
-    border: 1px solid var(--main-color);
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    width: 280px;
-    transition: transform 0.3s;
-}
-
-.project-card:hover {
-    transform: translateY(-4px);
-}
-
-.project-card h3 {
-    margin-bottom: 10px;
-    color: var(--main-color);
-}
-
-footer {
-    background: var(--dark-color);
-    color: var(--light-color);
-    text-align: center;
-    padding: 20px;
+body { font-family: Arial, sans-serif; background: var(--light-color); color: var(--dark-color); overflow-x: hidden; }
+header { background: var(--dark-color); padding: 15px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.logo { background: var(--main-color); color: var(--dark-color); width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; }
+nav ul { display: flex; gap: 20px; list-style: none; }
+nav a { text-decoration: none; color: var(--light-color); font-weight: bold; }
+.menu-btn { display: none; font-size: 26px; background: none; border: none; color: var(--light-color); cursor: pointer; }
+.hero { text-align: center; padding: 50px 20px; background: var(--light-color); }
+.hero img { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--main-color); object-fit: cover; }
+.hero h1 { margin: 15px 0 5px; }
+.btn { display: inline-block; background: var(--main-color); color: var(--dark-color); padding: 10px 20px; border-radius: 20px; text-decoration: none; margin: 10px 5px; }
+.btn2 { background: var(--dark-color); color: var(--light-color); }
+section { padding: 40px 20px; text-align: center; }
+section h2 { margin-bottom: 20px; color: var(--main-color); }
+.skills-box { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+.skills-box span { background: var(--dark-color); color: var(--main-color); padding: 10px 25px; border: 1px solid var(--main-color); border-radius: 20px; font-weight: bold; }
+.filter-box { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter-btn { padding: 8px 18px; border: 2px solid var(--main-color); background: white; color: var(--dark-color); border-radius: 20px; cursor: pointer; font-weight: bold; }
+.filter-btn.active { background: var(--main-color); color: white; }
+.projects-box { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.project-card { background: var(--white); padding: 20px; border: 1px solid var(--main-color); border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 280px; transition: transform 0.3s; }
+.project-card:hover { transform: translateY(-4px); }
+.project-card h3 { margin-bottom: 10px; color: var(--main-color); }
+.project-card a { display: inline-block; margin-top: 10px; color: var(--main-color); font-weight: bold; text-decoration: none; }
+footer { background: var(--dark-color); color: var(--light-color); text-align: center; padding: 20px; }
+@media (max-width: 600px) {
+  header { padding: 15px 20px; }
+  .menu-btn { display: block; }
+  nav ul { display: none; flex-direction: column; width: 100%; margin-top: 15px; }
+  nav ul.open { display: flex; }
+  .hero img { width: 120px; height: 120px; }
+  .project-card { width: 100%; }
 }
 </style>
 </head>
-
 <body>
-
-<header>
-    <nav>
-        <div class="logo">ZA</div>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-</header>
-
+<header><nav>
+<div class="logo">ZA</div>
+<button class="menu-btn" id="menuBtn">☰</button>
+<ul id="navLinks">
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul></nav></header>
 <main>
-
-    <section class="hero">
-
-<img src="photo.png"
-     width="1312"
-     height="1199"> 
-
-        <h1>ZAINAB ASIF</h1>
-        <p>Web Development Student | Bano Qabil</p>
-
-        <a href="#projects" class="btn">View My Work</a>
-        <a href="#contact" class="btn btn2">Contact Me</a>
-
-    </section>
-
-    <section id="about">
-        <h2>About Me</h2>
-        <p>Hello! I am Zainab Asif. I am an Intermediate student and a passionate Web Developer. I have learned Web Development from Bano Qabil in a 3-month course.I love to create beautiful, simple and clean websites. I am working hard to become a very good developer and make my own beautiful projects</p>
-    </section>
-
-    <section id="skills">
-        <h2>My Skills</h2>
-        <div class="skills-box">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-        </div>
-    </section>
-
-    <section id="projects">
-        <h2>My Projects</h2>
-
-        <div class="projects-box">
-
-            <div class="project-card">
-                <h3>Ayna Zayna</h3>
-                <p>My 3-month course project. A beautiful website made with HTML and CSS.</p>
-            </div>
-
-            <div class="project-card">
-                <h3>My Portfolio</h3>
-                <p>My personal portfolio website to show my skills and work.</p>
-            </div>
-
-            <div class="project-card">
-                <h3>Coming Soon</h3>
-                <p>My next project will come here soon.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>Email: asifzainab1611@gmail.com</p>
-        <a href="mailto:asifzainab1611@gmail.com" class="btn">Send Email</a>
-    </section>
-
+<section class="hero">
+<img src="photo.png" alt="Zainab Asif">
+<h1>ZAINAB ASIF</h1>
+<p>Web Development Student | Bano Qabil</p>
+<a href="#projects" class="btn">View My Work</a>
+<a href="#contact" class="btn btn2">Contact Me</a>
+</section>
+<section id="about">
+<h2>About Me</h2>
+<p>Hello! I am Zainab Asif. I am an Intermediate student and a passionate Web Developer. I have learned Web Development from Bano Qabil in a 3-month course. I love to create beautiful, simple and clean websites. I am working hard to become a very good developer and make my own beautiful projects</p>
+</section>
+<section id="skills">
+<h2>My Skills</h2>
+<div class="skills-box"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+</section>
+<section id="projects">
+<h2>My Projects</h2>
+<div class="filter-box">
+<button class="filter-btn active" data-filter="All">All</button>
+<button class="filter-btn" data-filter="HTML/CSS">HTML/CSS</button>
+<button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+</div>
+<div class="projects-box" id="projectsBox"></div>
+</section>
+<section id="contact">
+<h2>Contact Me</h2>
+<p>Email: asifzainab1611@gmail.com</p>
+<a href="mailto:asifzainab1611@gmail.com" class="btn">Send Email</a>
+</section>
 </main>
-
-<footer>
-    <p>© 2026 Zainab Asif. All rights reserved.</p>
-</footer>
-
+<footer><p>© 2026 Zainab Asif. All rights reserved.</p></footer>
+<script src="script.js"></script>
 </body>
 </html>

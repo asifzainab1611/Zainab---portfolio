@@ -75,3 +75,15 @@ footer {
   padding: 20px;
   font-size: 14px;
 }
+.nav-links.open {
+  display: flex !important;
+  flex-direction: column;
+  position: absolute;
+  top: 65px;
+  right: 10px;
+  background: #fff8ec;
+  padding: 15px;
+  border-radius: 12px;
+  z-index: 1000;
+  gap: 12px;
+}

@@ -1,16 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const menuBtn = document.getElementById("menuBtn");
-  const navLinks = document.getElementById("navLinks");
+  const menuBtn = document.getElementById("menuBtn") || document.querySelector(".menu-btn") || document.querySelector(".hamburger");
+  const navLinks = document.getElementById("navLinks") || document.querySelector(".nav-links");
 
   if (menuBtn && navLinks) {
     menuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
+      if (navLinks.style.display === "flex") {
+        navLinks.style.display = "none";
+      } else {
+        navLinks.style.display = "flex";
+        navLinks.style.flexDirection = "column";
+        navLinks.style.position = "absolute";
+        navLinks.style.top = "65px";
+        navLinks.style.right = "10px";
+        navLinks.style.background = "#fff8ec";
+        navLinks.style.padding = "15px";
+        navLinks.style.borderRadius = "12px";
+        navLinks.style.zIndex = "1000";
+        navLinks.style.gap = "12px";
+      }
     });
   }
 
   const filterBtns = document.querySelectorAll(".filter-btn");
   const cards = document.querySelectorAll(".project-card");
-
   filterBtns.forEach(btn => {
     btn.addEventListener("click", () => {
       filterBtns.forEach(b => b.classList.remove("active"));

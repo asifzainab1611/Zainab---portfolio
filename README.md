@@ -5,4 +5,3 @@ This project was built during the remote [web development internship](https://ww
 [![SkillMe web development internship](https://img.shields.io/static/v1?label=SkillMe&message=web%20development%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=3750)
 
 Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3750
-## Internship

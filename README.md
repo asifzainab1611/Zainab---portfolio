@@ -1,27 +1,8 @@
-# Hi, I am Zainab Asif 
+## Internship
 
-I am a Web Development Student from Pakistan.
-I am learning HTML, CSS, JavaScript and GitHub.
+This project was built during the remote [web development internship](https://www.skill-me-intern.in/internships/full-stack-web-development?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
 
-### My Personal Portfolio
-This is my personal portfolio website.
-It shows my projects, my skills and my contact info.
+[![SkillMe web development internship](https://img.shields.io/static/v1?label=SkillMe&message=web%20development%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=3750)
 
-### What I Did In Week 3
-- My website fetches 5 of my real GitHub repos using GitHub API.
-- It has Dark Mode and Light Mode.
-- My theme is saved with localStorage, so it stays even after refresh.
-- It has a filter to show projects by language.
-
-### My Projects
-- My-Calculator
-- My-ToDo-List
-- My-Login-Page
-- My-First-Website
-- Zainab--portfolio
-
-### Contact Me
-- GitHub: asifzainab1611
-- Email: asifzainab1611@gmail.com
-
-Thank you for visiting my portfolio! 
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3750
+## Internship

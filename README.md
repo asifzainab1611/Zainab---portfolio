@@ -1,7 +1,12 @@
-## Internship
+# Zainab Asif - Portfolio
 
-This project was built during the remote [web development internship](https://www.skill-me-intern.in/internships/full-stack-web-development?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+Live Link: https://asifzainab1611.github.io/Zainab--portfolio/
 
-[![SkillMe web development internship](https://img.shields.io/static/v1?label=SkillMe&message=web%20development%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=3750)
+## What I Made
+About, Skills, Projects, Contact Form, Dark Mode, Filter
 
-Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3750
+## Lighthouse Score
+Performance 100, Accessibility 95, Best Practices 96, SEO 100
+
+## What I Learned
+HTML, CSS, JavaScript, GitHub Pages

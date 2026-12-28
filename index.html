@@ -36,7 +36,6 @@ section h2 { margin-bottom: 20px; color: var(--main-color); }
 .project-card a { display: inline-block; margin-top: 10px; color: var(--main-color); font-weight: bold; text-decoration: none; }
 .repo-card { background: white; border: 1px solid #ccc; padding: 15px; margin: 10px auto; border-radius: 10px; max-width: 600px; text-align: left; }
 footer { background: var(--dark-color); color: var(--light-color); text-align: center; padding: 20px; }
-/* Contact Form - Week 4 */
 .contact-form { max-width: 500px; margin: 0 auto; text-align: left; background: white; padding: 20px; border-radius: 12px; border: 1px solid var(--main-color); }
 .contact-form label { display: block; font-weight: bold; margin: 12px 0 5px; }
 .contact-form input, .contact-form textarea { width: 100%; padding: 12px; border: 2px solid #ccc; border-radius: 8px; font-size: 16px; font-family: Arial, sans-serif; }
@@ -96,7 +95,11 @@ body.dark .btn2 { background: #1e1e1e; color: white; border: 1px solid var(--mai
 <button class="filter-btn" data-filter="HTML/CSS">HTML/CSS</button>
 <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
 </div>
-<div class="projects-box" id="projectsBox"></div>
+<div class="projects-box" id="projectsBox">
+<div class="project-card" data-category="HTML/CSS"><h3>Portfolio Website</h3><p>My personal portfolio website made with HTML and CSS.</p><a href="https://asifzainab1611.github.io/Zainab---portfolio/" target="_blank">View Project</a></div>
+<div class="project-card" data-category="HTML/CSS"><h3>Ayna Zayna</h3><p>My clothing brand website.</p><a href="https://github.com/asifzainab1611" target="_blank">View Repo</a></div>
+<div class="project-card" data-category="JavaScript"><h3>Contact Form</h3><p>Contact form with validation and accessible error messages.</p><a href="#contact">Try It</a></div>
+</div>
 </section>
 <section id="github-repos">
 <h2>My GitHub Projects</h2>
@@ -126,6 +129,7 @@ body.dark .btn2 { background: #1e1e1e; color: white; border: 1px solid var(--mai
 <a href="mailto:asifzainab1611@gmail.com" class="btn">Send Email</a>
 </section>
 </main>
+<script src="script.js"></script>
 <script>
 // Menu Button
 const menuBtn = document.getElementById('menuBtn');
@@ -135,6 +139,22 @@ if (menuBtn) {
     navLinks.classList.toggle('open');
   });
 }
+// Filter Buttons - Projects
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.getAttribute('data-filter');
+    document.querySelectorAll('.project-card').forEach(card => {
+      if (filter === 'All' || card.getAttribute('data-category') === filter) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
 // Dark Mode - Fixed
 const toggleBtn = document.getElementById('theme-toggle');
 if (localStorage.getItem('theme') === 'dark') {

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zainab Asif - Portfolio</title>
+<meta name="description" content="Zainab Asif - Web Development Student Portfolio. HTML, CSS, JavaScript projects.">
 <style>
 :root { --main-color: #B08D57; --light-color: #F5F0E8; --dark-color: #222222; --white: #FFFFFF; }
 html { scroll-behavior: smooth; }
@@ -19,7 +20,7 @@ nav a { text-decoration: none; color: var(--light-color); font-weight: bold; }
 .hero { text-align: center; padding: 50px 20px; background: var(--light-color); }
 .hero img { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--main-color); object-fit: cover; }
 .hero h1 { margin: 15px 0 5px; }
-.btn { display: inline-block; background: var(--main-color); color: var(--dark-color); padding: 10px 20px; border-radius: 20px; text-decoration: none; margin: 10px 5px; }
+.btn { display: inline-block; background: var(--main-color); color: var(--dark-color); padding: 10px 20px; border-radius: 20px; text-decoration: none; margin: 10px 5px; border: none; cursor: pointer; font-weight: bold; font-size: 16px; }
 .btn2 { background: var(--dark-color); color: var(--light-color); }
 section { padding: 40px 20px; text-align: center; }
 section h2 { margin-bottom: 20px; color: var(--main-color); }
@@ -35,8 +36,18 @@ section h2 { margin-bottom: 20px; color: var(--main-color); }
 .project-card a { display: inline-block; margin-top: 10px; color: var(--main-color); font-weight: bold; text-decoration: none; }
 .repo-card { background: white; border: 1px solid #ccc; padding: 15px; margin: 10px auto; border-radius: 10px; max-width: 600px; text-align: left; }
 footer { background: var(--dark-color); color: var(--light-color); text-align: center; padding: 20px; }
+/* Contact Form - Week 4 */
+.contact-form { max-width: 500px; margin: 0 auto; text-align: left; background: white; padding: 20px; border-radius: 12px; border: 1px solid var(--main-color); }
+.contact-form label { display: block; font-weight: bold; margin: 12px 0 5px; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 12px; border: 2px solid #ccc; border-radius: 8px; font-size: 16px; font-family: Arial, sans-serif; }
+.contact-form input:focus, .contact-form textarea:focus, button:focus, a:focus { outline: 3px solid var(--main-color); outline-offset: 2px; }
+.error { color: #c00; font-size: 14px; margin-top: 4px; display: none; }
+.error.show { display: block; }
+input.invalid, textarea.invalid { border-color: #c00; }
+#form-success { display: none; background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-top: 15px; font-weight: bold; text-align: center; }
+#form-success.show { display: block; }
 body.dark { background: #121212; color: white; }
-body.dark .repo-card, body.dark .project-card { background: #1e1e1e; color: white; }
+body.dark .repo-card, body.dark .project-card, body.dark .contact-form { background: #1e1e1e; color: white; }
 body.dark .hero { background: #121212; }
 @media (max-width: 600px) {
   header { padding: 15px 20px; }
@@ -52,7 +63,7 @@ body.dark .hero { background: #121212; }
 <header><nav>
 <div class="logo">ZA</div>
 <button id="theme-toggle">🌙 Dark Mode</button>
-<button class="menu-btn" id="menuBtn">☰</button>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 <ul id="navLinks">
 <li><a href="#about">About</a></li>
 <li><a href="#skills">Skills</a></li>
@@ -88,11 +99,29 @@ body.dark .hero { background: #121212; }
 <h2>My GitHub Projects</h2>
 <p id="repos-loading">Loading...</p>
 <div id="repos-list"></div>
-<p id="repos-error" style="display:none;">کچھ غلط ہو گیا، دوبارہ کوشش کریں</p>
+<p id="repos-error" style="display:none;">Something went wrong, please try again</p>
 </section>
 <section id="contact">
 <h2>Contact Me</h2>
 <p>Email: asifzainab1611@gmail.com</p>
+<br>
+<form id="contactForm" class="contact-form" novalidate>
+  <label for="name">Your Name</label>
+  <input type="text" id="name" name="name" placeholder="Enter your name" aria-describedby="name-error" required>
+  <p class="error" id="name-error" role="alert">Please enter your name.</p>
+
+  <label for="email">Your Email</label>
+  <input type="email" id="email" name="email" placeholder="Enter your email" aria-describedby="email-error" required>
+  <p class="error" id="email-error" role="alert">Please enter a valid email address.</p>
+
+  <label for="message">Your Message</label>
+  <textarea id="message" name="message" rows="4" placeholder="Write at least 20 characters" aria-describedby="message-error" required></textarea>
+  <p class="error" id="message-error" role="alert">Message must be at least 20 characters long.</p>
+
+  <button type="submit" class="btn" style="width:100%; margin:15px 0 0;">Send Message</button>
+  <div id="form-success" role="status">Thank you! Your message has been sent successfully.</div>
+</form>
+<br>
 <a href="mailto:asifzainab1611@gmail.com" class="btn">Send Email</a>
 </section>
 </main>
@@ -125,6 +154,31 @@ toggleBtn.addEventListener('click', () => {
   const isDark = document.body.classList.contains('dark');
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
   toggleBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+});
+// Contact Form Validation - Week 4
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('name');
+  const email = document.getElementById('email');
+  const message = document.getElementById('message');
+  let isValid = true;
+  // Name
+  if (name.value.trim() === '') { document.getElementById('name-error').classList.add('show'); name.classList.add('invalid'); isValid = false; }
+  else { document.getElementById('name-error').classList.remove('show'); name.classList.remove('invalid'); }
+  // Email - simple check
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email.value.trim())) { document.getElementById('email-error').classList.add('show'); email.classList.add('invalid'); isValid = false; }
+  else { document.getElementById('email-error').classList.remove('show'); email.classList.remove('invalid'); }
+  // Message - min 20 chars
+  if (message.value.trim().length < 20) { document.getElementById('message-error').classList.add('show'); message.classList.add('invalid'); isValid = false; }
+  else { document.getElementById('message-error').classList.remove('show'); message.classList.remove('invalid'); }
+  if (isValid) {
+    document.getElementById('form-success').classList.add('show');
+    form.reset();
+  } else {
+    document.getElementById('form-success').classList.remove('show');
+  }
 });
 </script>
   <footer><p>© 2026 Zainab Asif. All rights reserved.</p></footer>
